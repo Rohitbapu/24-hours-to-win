@@ -411,6 +411,7 @@ export class Act4Machine implements GameAct {
           },
           () => {
             // Paste AI Fix — instant kill, lowers stability, spawns 2 mini-bugs for primary bugs!
+            const stabilityCost = isMini ? Math.round(def.aiFixStabilityCost * 0.5) : def.aiFixStabilityCost;
             entity.alive = false;
             entity.creature.alive = false;
             entity.creature.group.visible = false;
@@ -418,14 +419,14 @@ export class Act4Machine implements GameAct {
             this.interactions.setEnabled(instanceId, false);
             this.resolvedCount++;
             gameState.aiFixCount++;
-            gameState.codeStability = Math.max(8, gameState.codeStability - def.aiFixStabilityCost);
+            gameState.codeStability = Math.max(8, gameState.codeStability - stabilityCost);
             gameState.triggerNotification('ai_paste');
             gameState.logChoice({
               act: 4,
               speaker: 'Arjun',
               label: `Pasted blind AI Fix on ${isMini ? 'mini-' : ''}${def.name}`,
               tag: 'SHORTCUT',
-              impactSummary: `-${def.aiFixStabilityCost} Stability${!isMini ? ' · +2 mini-bugs spawned' : ''}`,
+              impactSummary: `-${stabilityCost} Stability${!isMini ? ' · +2 mini-bugs spawned' : ''}`,
               costNote: `AI shortcut in ${def.district} risks live judging failure.`,
             });
             if (!isMini) {
@@ -435,13 +436,13 @@ export class Act4Machine implements GameAct {
               const mx = x > 0 ? -2.2 : 2.2;
               this.spawnBug(bugId, x + mx, z + 2.4, true, ctx);
               this.spawnBug(bugId, x - mx * 0.6, z + 2.8, true, ctx);
-              ctx.showToast(`AI Fix pasted! -${def.aiFixStabilityCost} Stability — spawned 2 more bugs!`, 'bad');
+              ctx.showToast(`AI Fix pasted! -${stabilityCost} Stability — spawned 2 more bugs!`, 'bad');
             } else {
-              ctx.showToast(`Mini-bug patched with AI hack (-${Math.round(def.aiFixStabilityCost * 0.5)} Stability)`, 'warn');
-              gameState.codeStability = Math.max(8, gameState.codeStability + Math.round(def.aiFixStabilityCost * 0.5));
+              ctx.showToast(`Mini-bug patched with AI hack (-${stabilityCost} Stability)`, 'warn');
             }
             gameState.notify();
             this.checkVictory(ctx);
+            this.maybeTriggerSprintCrisis(ctx);
           }
         );
       },

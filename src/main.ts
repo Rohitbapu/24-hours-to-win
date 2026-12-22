@@ -130,6 +130,7 @@ class GameApp {
     gameState.inModal = false;
     gameState.paused = false;
     this.hud.closePhone();
+    this.hud.clearPauseOverlay();
     this.hud.setLetterbox(false);
     const modalHost = document.getElementById('modal-host');
     if (modalHost && !silent) modalHost.innerHTML = '';

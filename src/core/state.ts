@@ -484,7 +484,7 @@ export class GameState {
       return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} AM`;
     }
     if (this.currentAct === 3) {
-      const elapsed = clamp(90 - this.timeLeftMinutes, 0, 45);
+      const elapsed = clamp(45 - this.timeLeftMinutes, 0, 45);
       const total = 10 * 60 + Math.round(elapsed);
       const h = Math.floor(total / 60);
       const m = total % 60;

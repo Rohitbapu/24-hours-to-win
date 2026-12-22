@@ -255,8 +255,8 @@ export class VRMActor {
       if (hips) hips.position.y = THREE.MathUtils.lerp(hips.position.y, 0.96 + Math.sin(t * 2) * 0.005, damp);
       setR(spine, breath * 0.45, 0, 0);
       setR(chest, breath, Math.sin(t * 0.7) * 0.025, 0);
-      setR(lUpperArm, 0.06 + Math.sin(t * 1.4) * 0.02, 0.04, -1.28);
-      setR(rUpperArm, 0.06 - Math.sin(t * 1.4) * 0.02, -0.04, 1.28);
+      setR(lUpperArm, 0.06 + Math.sin(t * 1.4) * 0.02, 0.04, -1.36);
+      setR(rUpperArm, 0.06 - Math.sin(t * 1.4) * 0.02, -0.04, 1.36);
       setR(lLowerArm, -0.14, 0, 0);
       setR(rLowerArm, -0.14, 0, 0);
       setR(lUpperLeg, 0, 0, 0.02);

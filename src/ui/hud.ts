@@ -1,3 +1,4 @@
+import cluesData from '../data/clues.json';
 import dialoguesData from '../data/dialogues.json';
 import puzzlesData from '../data/puzzles.json';
 import storyData from '../data/story.json';
@@ -24,6 +25,7 @@ const dialogues = dialoguesData as unknown as Record<string, DialogueNode>;
 const bugs = puzzlesData.bugs as BugPuzzleData[];
 const actsMeta = storyData.acts as ActMeta[];
 const endingsMap = storyData.endings as Record<EndingId, EndingData>;
+const problemStatements = (cluesData.problemStatements ?? []) as { id: string; title: string }[];
 
 const TRACK_OPTIONS: { id: HackathonTrack; desc: string }[] = [
   { id: 'AI & Agents', desc: 'Autonomous workflows, LLM evals, tool-using agents' },
@@ -77,6 +79,7 @@ export class GameHUD {
   private interactEl!: HTMLElement;
   private subtitleEl!: HTMLElement;
   private modalHost!: HTMLElement;
+  private pauseHost!: HTMLElement;
   private loadingHost!: HTMLElement;
   private minimap: MinimapRenderer | null = null;
   private objTitleEl!: HTMLElement;
@@ -183,6 +186,7 @@ export class GameHUD {
       <div class="subtitle-bar" id="subtitle-bar" style="display:none;"></div>
       <div class="toast-stack" id="toast-stack"></div>
       <div id="modal-host"></div>
+      <div id="pause-host"></div>
       <div id="loading-host"></div>
     `;
 
@@ -193,6 +197,7 @@ export class GameHUD {
     this.interactEl = document.getElementById('interact-prompt')!;
     this.subtitleEl = document.getElementById('subtitle-bar')!;
     this.modalHost = document.getElementById('modal-host')!;
+    this.pauseHost = document.getElementById('pause-host')!;
     this.loadingHost = document.getElementById('loading-host')!;
     this.objTitleEl = document.getElementById('hud-obj-title')!;
     this.objListEl = document.getElementById('hud-obj-steps')!;
@@ -245,11 +250,16 @@ export class GameHUD {
     this.syncMeters(gameState.snapshot());
   }
 
+  public clearPauseOverlay(): void {
+    this.pauseHost.innerHTML = '';
+  }
+
   public showTitleScreen(): void {
     this.hudEl.style.opacity = '0';
     this.regBadgeEl.style.display = 'none';
     this.setLetterbox(false);
     this.closePhone();
+    this.clearPauseOverlay();
     this.clearModal();
     const q = gameState.settings.quality;
     const hasSave = gameState.hasSavedGame();
@@ -349,7 +359,7 @@ export class GameHUD {
     this.letterboxOn = enabled;
     this.root.classList.toggle('letterbox-active', enabled);
     if (this.hudEl && gameState.started) {
-      this.hudEl.style.opacity = enabled ? '0.18' : '1';
+      this.hudEl.style.opacity = enabled ? '0' : '1';
     }
   }
 
@@ -415,7 +425,10 @@ export class GameHUD {
     this.minimap?.draw(snap);
 
     if (gameState.regCountdownActive) {
-      this.regTimeEl.textContent = formatCountdownMMSS(gameState.registrationSecondsLeft);
+      const regText = formatCountdownMMSS(gameState.registrationSecondsLeft);
+      this.regTimeEl.textContent = regText;
+      this.timeLeftSubEl.textContent = `REG ${regText}`;
+      this.clockEl.textContent = gameState.getClockString();
       this.regBadgeEl.classList.toggle('urgent', gameState.registrationSecondsLeft <= 300);
     }
 
@@ -1259,9 +1272,9 @@ export class GameHUD {
     const s = gameState.settings;
     const hasSave = gameState.hasSavedGame();
 
-    this.clearModal();
-    this.modalHost.innerHTML = `
-      <div class="modal-backdrop">
+    // Strictly renders into #pause-host so active dialogues/modals in #modal-host and their callbacks stay intact!
+    this.pauseHost.innerHTML = `
+      <div class="modal-backdrop pause-backdrop">
         <div class="modal-card">
           <div class="modal-kicker">PAUSED · ACT ${gameState.currentAct}</div>
           <h2 class="modal-title">Game Menu</h2>
@@ -1317,6 +1330,8 @@ export class GameHUD {
     document.getElementById('p-resume')!.addEventListener('click', () => this.closePause());
     document.getElementById('p-restart')!.addEventListener('click', () => {
       gameState.paused = false;
+      gameState.inModal = false;
+      this.clearPauseOverlay();
       this.clearModal();
       this.actions.onRestartGame();
     });
@@ -1355,10 +1370,14 @@ export class GameHUD {
     document.getElementById('p-load')!.addEventListener('click', () => {
       if (this.actions.onLoadGame) {
         gameState.paused = false;
+        gameState.inModal = false;
+        this.clearPauseOverlay();
         this.clearModal();
         this.actions.onLoadGame();
       } else if (gameState.loadFromLocalStorage()) {
         gameState.paused = false;
+        gameState.inModal = false;
+        this.clearPauseOverlay();
         this.clearModal();
         this.showToast(`Loaded Act ${gameState.currentAct} checkpoint`, 'good');
         this.actions.onJumpToAct(gameState.currentAct);
@@ -1366,18 +1385,20 @@ export class GameHUD {
         this.showToast('No saved checkpoint found', 'warn');
       }
     });
-    this.modalHost.querySelectorAll<HTMLButtonElement>('[data-pq]').forEach((btn) => {
+    this.pauseHost.querySelectorAll<HTMLButtonElement>('[data-pq]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const q = btn.dataset.pq as QualityLevel;
         this.actions.onChangeQuality(q);
-        this.modalHost.querySelectorAll('[data-pq]').forEach((b) => b.classList.remove('active'));
+        this.pauseHost.querySelectorAll('[data-pq]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
       });
     });
-    this.modalHost.querySelectorAll<HTMLButtonElement>('[data-act]').forEach((btn) => {
+    this.pauseHost.querySelectorAll<HTMLButtonElement>('[data-act]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const actId = Number(btn.dataset.act);
         gameState.paused = false;
+        gameState.inModal = false;
+        this.clearPauseOverlay();
         this.clearModal();
         this.actions.onJumpToAct(actId);
       });
@@ -1386,7 +1407,7 @@ export class GameHUD {
 
   public closePause(): void {
     gameState.paused = false;
-    this.clearModal();
+    this.clearPauseOverlay();
     gameState.notify();
     this.actions.onResumeGame();
   }
@@ -1458,7 +1479,7 @@ export class GameHUD {
               ? `<div class="draft-slots" style="margin-top:12px;">
                    <span class="slot-pill filled">Team: ${escapeHtml(gameState.teamName)}</span>
                    ${gameState.track ? `<span class="slot-pill filled">Track: ${escapeHtml(gameState.track)}</span>` : ''}
-                   ${gameState.problemStatement ? `<span class="slot-pill filled">${escapeHtml(gameState.problemStatement)}</span>` : ''}
+                   ${gameState.problemStatement ? `<span class="slot-pill filled">${escapeHtml(problemStatements.find((p) => p.id === gameState.problemStatement)?.title ?? gameState.problemStatement)}</span>` : ''}
                  </div>`
               : ''
           }

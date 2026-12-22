@@ -79,7 +79,7 @@ export class RenderPipeline {
     } else {
       this.renderer.setPixelRatio(Math.min(dpr, 2.0));
       this.renderer.shadowMap.enabled = true;
-      this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      this.renderer.shadowMap.type = THREE.PCFShadowMap;
     }
     this.resize(window.innerWidth, window.innerHeight);
     if (scene && camera) {
