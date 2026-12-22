@@ -1,0 +1,24 @@
+{
+  "name": "works-on-my-machine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An original 3D third-person story game about a hackathon demo that worked perfectly last night.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@pixiv/three-vrm": "^3.7.0",
+    "postprocessing": "^6.39.6",
+    "three": "^0.186.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.186.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

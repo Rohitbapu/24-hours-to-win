@@ -1,0 +1,233 @@
+{
+  "bugs": [
+    {
+      "id": "bug_frontend",
+      "district": "Frontend District",
+      "name": "GhostRenderError",
+      "errorCode": "ReferenceError: DemoView is not defined",
+      "color": "#00e5ff",
+      "crisisType": "Unsaved UI / Merge Conflict",
+      "aiFixComment": "// Wrapped everything in try/catch and returned <div>TODO</div>. Ship it!",
+      "aiFixStabilityCost": 14,
+      "readCodeReward": 10,
+      "prompt": "Find the broken import/export causing `DemoView` to disappear after the late-night merge:",
+      "codeLines": [
+        { "num": 1, "code": "import React from 'react';" },
+        { "num": 2, "code": "import { DemoView } from './Dashboard';" },
+        { "num": 3, "code": "export function App() {" },
+        { "num": 4, "code": "  return <main><DemoView live={true} /></main>;" },
+        { "num": 5, "code": "}" }
+      ],
+      "question": "Which line is mismatched because `Dashboard.tsx` used `export default function DemoView()` and lost the named export?",
+      "options": [
+        {
+          "label": "Fix line 2 → `import DemoView from './Dashboard';`",
+          "correct": true,
+          "feedback": "Exact match! Default import restores `DemoView` cleanly with zero wrapper hacks."
+        },
+        {
+          "label": "Delete line 4 and render `null`",
+          "correct": false,
+          "feedback": "That renders a blank projector screen to the judges!"
+        },
+        {
+          "label": "Disable TypeScript strict mode on line 1",
+          "correct": false,
+          "feedback": "Hiding compiler warnings won't stop a runtime ReferenceError."
+        }
+      ]
+    },
+    {
+      "id": "bug_api",
+      "district": "API District",
+      "name": "TokenExpirySentinel",
+      "errorCode": "429 / 401 · API_LIMIT_OR_EXPIRED",
+      "color": "#ffb703",
+      "crisisType": "API Rate Limit & Expiry",
+      "aiFixComment": "// Hardcoded mock JSON array so 401/429 never shows up in console!",
+      "aiFixStabilityCost": 15,
+      "readCodeReward": 10,
+      "prompt": "Stop the backend from silently hitting the expired trial key and blowing past rate limits:",
+      "codeLines": [
+        { "num": 1, "code": "const token = process.env.TRIAL_KEY_9PM;" },
+        { "num": 2, "code": "if (!token) throw new Error('Missing key');" },
+        { "num": 3, "code": "export async function fetchCampus() {" },
+        { "num": 4, "code": "  return fetch(API_URL, { headers: { Auth: token } });" },
+        { "num": 5, "code": "}" }
+      ],
+      "question": "Which fix rotates to the verified backup key and uses the standard Bearer header?",
+      "options": [
+        {
+          "label": "Switch line 1 to `BACKUP_API_KEY` & line 4 to `Authorization: Bearer ${token}` with cache",
+          "correct": true,
+          "feedback": "200 OK in 38 ms! Clean token rotation with proper caching against 429 limits."
+        },
+        {
+          "label": "Comment out line 2 so errors stay quiet",
+          "correct": false,
+          "feedback": "Still sends an expired key—instant 401 right on stage."
+        },
+        {
+          "label": "Paste the expired key directly into frontend HTML",
+          "correct": false,
+          "feedback": "Leaking secrets AND still expired. The Strict Judge would walk out."
+        }
+      ]
+    },
+    {
+      "id": "bug_db",
+      "district": "Database District",
+      "name": "VersionMismatchHydra",
+      "errorCode": "TypeError: db.queryRows is not a function (v5.0.0)",
+      "color": "#10b981",
+      "crisisType": "Version Drift",
+      "aiFixComment": "// Added @ts-ignore and downgraded random peer packages until red lines left.",
+      "aiFixStabilityCost": 16,
+      "readCodeReward": 12,
+      "prompt": "Stop the 3:12 AM dependency auto-bump from breaking the database client:",
+      "codeLines": [
+        { "num": 1, "code": "\"dependencies\": {" },
+        { "num": 2, "code": "  \"campus-orm\": \"^4.18.0\"," },
+        { "num": 3, "code": "  \"zod\": \"3.23.8\"" },
+        { "num": 4, "code": "}" }
+      ],
+      "question": "What caused `npm install` at 3:12 AM to pull breaking v5.0.0, and how do you lock it?",
+      "options": [
+        {
+          "label": "Pin exact version `\"4.18.0\"` (remove `^`) and commit `package-lock.json`",
+          "correct": true,
+          "feedback": "Deterministic builds restored! Reproducible on every laptop, including the judges'."
+        },
+        {
+          "label": "Change `\"^4.18.0\"` to `\"latest\"`",
+          "correct": false,
+          "feedback": "That guarantees it breaks even faster during live judging!"
+        },
+        {
+          "label": "Run `rm -rf node_modules` with no lockfile",
+          "correct": false,
+          "feedback": "Flaky campus Wi-Fi will just download the broken version again."
+        }
+      ]
+    },
+    {
+      "id": "bug_merge",
+      "district": "Git Hub Junction",
+      "name": "MergeConflictGolem",
+      "errorCode": "CONFLICT (content): <<<<<<< HEAD in App.tsx",
+      "color": "#c084fc",
+      "crisisType": "Merge Conflict",
+      "aiFixComment": "// Accepted 'theirs' blindly and dropped half of Priya's error boundary.",
+      "aiFixStabilityCost": 12,
+      "readCodeReward": 8,
+      "prompt": "Resolve the 2:11 AM merge conflict without dropping either teammate's validated change:",
+      "codeLines": [
+        { "num": 1, "code": "<<<<<<< HEAD" },
+        { "num": 2, "code": "return <SafeBoundary><DemoView /></SafeBoundary>;" },
+        { "num": 3, "code": "=======" },
+        { "num": 4, "code": "return <DemoView showStats={true} />;" },
+        { "num": 5, "code": ">>>>>>> origin/main" }
+      ],
+      "question": "Which resolution preserves both crash protection AND the live stats panel?",
+      "options": [
+        {
+          "label": "Combine both: `return <SafeBoundary><DemoView showStats={true} /></SafeBoundary>;`",
+          "correct": true,
+          "feedback": "Clean merge! Zero lost work, zero conflict markers."
+        },
+        {
+          "label": "Leave the conflict markers and restart Vite",
+          "correct": false,
+          "feedback": "Syntax error crashes the entire build immediately."
+        },
+        {
+          "label": "Run `git push --force` to overwrite everyone",
+          "correct": false,
+          "feedback": "Teammate morale drops through the floor!"
+        }
+      ]
+    },
+    {
+      "id": "bug_wifi",
+      "district": "Network Relay",
+      "name": "PacketDropWraith",
+      "errorCode": "ERR_NETWORK_CHANGED · Hall Wi-Fi Timeout",
+      "color": "#38bdf8",
+      "crisisType": "Wi-Fi Drop",
+      "aiFixComment": "// Increased fetch timeout to 60 seconds and hoped the router woke up.",
+      "aiFixStabilityCost": 12,
+      "readCodeReward": 8,
+      "prompt": "Make the app survive when XYZ College hall Wi-Fi drops right before your turn:",
+      "codeLines": [
+        { "num": 1, "code": "const res = await fetch('/api/live');" },
+        { "num": 2, "code": "const data = await res.json();" },
+        { "num": 3, "code": "renderChart(data);" }
+      ],
+      "question": "How do you prevent a hanging spinner if Wi-Fi cuts out mid-demo?",
+      "options": [
+        {
+          "label": "Use a 3s AbortController timeout with labelled cached fallback snapshot",
+          "correct": true,
+          "feedback": "Graceful resilience! Live when online, honest cached snapshot if hall Wi-Fi dies."
+        },
+        {
+          "label": "Infinite retry loop with no delay",
+          "correct": false,
+          "feedback": "Freezes the browser tab and drains the laptop battery!"
+        },
+        {
+          "label": "Disconnect HDMI whenever the spinner hangs",
+          "correct": false,
+          "feedback": "Not exactly convincing to the Technical Judge."
+        }
+      ]
+    }
+  ],
+  "demoSteps": [
+    {
+      "id": "demo_ui",
+      "title": "Judge 1 · Technical Check (Dr. Ramanathan)",
+      "judgeName": "Dr. Ramanathan",
+      "judgeRole": "Technical Judge · Systems Professor",
+      "judgeType": "technical",
+      "judgeLine": "Show me your live architecture and UI state updating cleanly—no hard-coded mockups.",
+      "shortcutFlag": "shortcut_sam",
+      "bugKey": "bug_frontend",
+      "glitchTitle": "LAYOUT CRASH: DemoView prop mismatch & console error!",
+      "recoverOptions": [
+        { "label": "Hot-reload clean component binding & explain data flow (-4 Stability, +8 Presentation)", "stabilityDelta": -4, "presentationDelta": 8, "moraleDelta": 4, "success": true },
+        { "label": "Blame the auditorium projector resolution (-14 Stability, -8 Presentation)", "stabilityDelta": -14, "presentationDelta": -8, "moraleDelta": -6, "success": false }
+      ]
+    },
+    {
+      "id": "demo_api",
+      "title": "Judge 2 · Business Check (Ms. Shreya Menon)",
+      "judgeName": "Ms. Shreya Menon",
+      "judgeRole": "Business Judge · Product Lead, Chennai SaaS",
+      "judgeType": "business",
+      "judgeLine": "Impressive screen—now show me a real API call solving an actual student pain point and how it scales.",
+      "shortcutFlag": "shortcut_priya",
+      "bugKey": "bug_api",
+      "glitchTitle": "429 RATE LIMIT: Temporary token rejected mid-flow!",
+      "recoverOptions": [
+        { "label": "Swap to backup env key, show unit-cost caching (+6 Innovation, +6 Presentation, -5 Stability)", "stabilityDelta": -5, "innovationDelta": 6, "presentationDelta": 6, "success": true },
+        { "label": "Stall and buzzword 'AI blockchain synergy' (-16 Stability, -10 Presentation)", "stabilityDelta": -16, "presentationDelta": -10, "moraleDelta": -6, "success": false }
+      ]
+    },
+    {
+      "id": "demo_db",
+      "title": "Judge 3 · Strict Check (Mr. Verma)",
+      "judgeName": "Mr. Verma",
+      "judgeRole": "Strict Judge · Principal Engineer",
+      "judgeType": "strict",
+      "judgeLine": "Final test: prove reproducible builds, concurrent DB queries, and zero silent try/catch hacks.",
+      "shortcutFlag": "shortcut_karthik",
+      "bugKey": "bug_db",
+      "glitchTitle": "TYPE ERROR: Dependency version drift detected on stage!",
+      "recoverOptions": [
+        { "label": "Run pinned lockfile snapshot & verify edge case live (-5 Stability, +8 Presentation)", "stabilityDelta": -5, "presentationDelta": 8, "moraleDelta": 5, "success": true },
+        { "label": "Hold up laptop: 'Sir, I swear it worked last night!' (-20 Stability, -12 Morale)", "stabilityDelta": -20, "moraleDelta": -12, "presentationDelta": -10, "success": false }
+      ]
+    }
+  ]
+}

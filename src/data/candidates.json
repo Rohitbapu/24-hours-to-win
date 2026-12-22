@@ -1,0 +1,295 @@
+{
+  "hero": {
+    "id": "arjun",
+    "name": "Arjun",
+    "role": "Team Lead · 2nd Year CSE",
+    "year": "2nd Year CSE",
+    "portrait": "./assets/portraits/arjun.png",
+    "initials": "AR",
+    "color": "#f97316",
+    "secondaryColor": "#1e293b",
+    "greeting": "Aiyo! 09:05 AM already da! Let's lock a rock-solid squad and win this thing!"
+  },
+  "candidates": [
+    {
+      "id": "karthik",
+      "name": "Karthik",
+      "role": "DevOps & Packages",
+      "year": "3rd Year IT",
+      "skills": {
+        "code": 8,
+        "design": 4,
+        "pitch": 6,
+        "reliability": 5
+      },
+      "strength": "Fast Shipper & DevOps",
+      "pastEvents": [
+        "Deploy-athon '25: Shipped CI/CD live in 20 minutes",
+        "NightCode Fest: Crashed staging at 3 AM with an unpinned bump"
+      ],
+      "hiddenTraitTitle": "Caret-Range Gambler",
+      "hiddenTrait": "Runs auto-updates with `^4.18.0` and forgets to commit `package-lock.json` under sleep deprivation.",
+      "phoneStatus": "unsure",
+      "availabilityLabel": "Unsure · Half awake",
+      "callReply": "Dei machan, 9:05 ah?! Hostel Wi-Fi sethu pochu, give me 5 mins to pack my router dongle... maybe I can make it!",
+      "greeting": "Scene illa da, give me the repo link and two cups of chai—I'll containerize everything!",
+      "portrait": null,
+      "initials": "KA",
+      "color": "#38bdf8",
+      "secondaryColor": "#0c4a6e",
+      "preferredTrack": "Open Innovation"
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "role": "Backend & APIs",
+      "year": "3rd Year CSE",
+      "skills": {
+        "code": 9,
+        "design": 5,
+        "pitch": 7,
+        "reliability": 8
+      },
+      "strength": "Backend & API Architect",
+      "pastEvents": [
+        "SmartChennai Hack: Won Best API Architecture",
+        "FinSprint '25: Built real-time webhook pipeline solo"
+      ],
+      "hiddenTraitTitle": "Free-Tier Shortcut",
+      "hiddenTrait": "Grabs 10-hour trial API keys at night without setting a backup env token or checking TTL expiry.",
+      "phoneStatus": "free",
+      "availabilityLabel": "Free · Ready to roll",
+      "callReply": "Aiyo finally you called! I'm already dressed, laptop 100% charged. Send location, I'm leaving right now da!",
+      "greeting": "Relax machan, backend endpoints என் பொறுப்பு. Just don't touch `.env` without asking me!",
+      "portrait": null,
+      "initials": "PR",
+      "color": "#f59e0b",
+      "secondaryColor": "#78350f",
+      "preferredTrack": "FinTech"
+    },
+    {
+      "id": "sam",
+      "name": "Sam",
+      "role": "Frontend & UI",
+      "year": "2nd Year CSE",
+      "skills": {
+        "code": 7,
+        "design": 9,
+        "pitch": 6,
+        "reliability": 5
+      },
+      "strength": "UI Polish & Motion",
+      "pastEvents": [
+        "PixelRush '25: Best Visual Polish Trophy",
+        "CampusJam: Lost a 2 AM hero component by closing an unsaved tab"
+      ],
+      "hiddenTraitTitle": "Unsaved Tab Hazard",
+      "hiddenTrait": "Crafts jaw-dropping UI gradients but leaves amber unsaved dots (`●`) open before slamming the laptop lid.",
+      "phoneStatus": "busy",
+      "availabilityLabel": "Busy · Ranked match",
+      "callReply": "Bro hold on 1v2 clutch! Okay fine fine, hackathon > Elo rating... maybe. Call an auto past B-Block gate!",
+      "greeting": "Yo Arjun! Semma idea da, let me turn the demo UI into straight Dribbble material!",
+      "portrait": null,
+      "initials": "SA",
+      "color": "#fb7185",
+      "secondaryColor": "#881337",
+      "preferredTrack": "Smart Campus"
+    },
+    {
+      "id": "divya",
+      "name": "Divya",
+      "role": "Product & Pitch",
+      "year": "3rd Year ECE",
+      "skills": {
+        "code": 4,
+        "design": 8,
+        "pitch": 10,
+        "reliability": 8
+      },
+      "strength": "Stage Storytelling",
+      "pastEvents": [
+        "SIH Regionals: Stood out for crisp 3-minute live pitch",
+        "StartUp Weekend: Turned a half-working prototype into 2nd place"
+      ],
+      "hiddenTraitTitle": "Scope Whisperer",
+      "hiddenTrait": "Commands judges effortlessly—but might promise an extra 'one-click AI mode' mid-Q&A if scope isn't locked.",
+      "phoneStatus": "unsure",
+      "availabilityLabel": "Unsure · Lab record due",
+      "callReply": "Dei! Morning lab record submit panni varanum... wait, is there free pizza at XYZ College? Okay okay I'll figure something out!",
+      "greeting": "Leave the stage drama to me bro. Just give me one clean flow that actually clicks!",
+      "portrait": null,
+      "initials": "DI",
+      "color": "#a78bfa",
+      "secondaryColor": "#4c1d95",
+      "preferredTrack": "Smart Campus"
+    },
+    {
+      "id": "imran",
+      "name": "Imran",
+      "role": "AI/ML & Data",
+      "year": "4th Year AI&DS",
+      "skills": {
+        "code": 9,
+        "design": 4,
+        "pitch": 6,
+        "reliability": 7
+      },
+      "strength": "LLM Pipelines & Agents",
+      "pastEvents": [
+        "MadrasAI Hack: Winner · Agentic Workflow Track",
+        "OpenLLM Sprint: Built offline fallback caching in 45 mins"
+      ],
+      "hiddenTraitTitle": "Token Burner",
+      "hiddenTrait": "Ships killer agent demos fast, but burns rate-limited API quotas rapidly unless throttled with caching.",
+      "phoneStatus": "free",
+      "availabilityLabel": "Free · On the bus",
+      "callReply": "Bro I'm literally at Tambaram bus stop heading towards XYZ College! Ping me the team code and I'll set up the repo!",
+      "greeting": "Vanakkam machan! Eval harness ready, vector DB warm—let's build something judges haven't seen twice.",
+      "portrait": null,
+      "initials": "IM",
+      "color": "#10b981",
+      "secondaryColor": "#064e3b",
+      "preferredTrack": "AI & Agents"
+    },
+    {
+      "id": "meena",
+      "name": "Meena",
+      "role": "UX & Design Systems",
+      "year": "3rd Year CSE",
+      "skills": {
+        "code": 5,
+        "design": 10,
+        "pitch": 8,
+        "reliability": 9
+      },
+      "strength": "Design Systems & Flows",
+      "pastEvents": [
+        "UXChennai '25: Best Accessibility & Mobile Experience",
+        "HealthHack: Delivered interactive demo deck ahead of freeze"
+      ],
+      "hiddenTraitTitle": "Pixel Perfectionist",
+      "hiddenTrait": "Makes every screen look funded and reliable, though she'll try tweaking button padding 15 minutes before freeze.",
+      "phoneStatus": "unsure",
+      "availabilityLabel": "Unsure · Checking bus timing",
+      "callReply": "Hey Arjun! Honestly I just woke up too... give me ten minutes to see if 570 bus is crowded, then confirm pannren.",
+      "greeting": "Let's lock the user journey first da! Pretty colors won't save a confusing demo.",
+      "portrait": null,
+      "initials": "ME",
+      "color": "#ec4899",
+      "secondaryColor": "#831843",
+      "preferredTrack": "Smart Campus"
+    },
+    {
+      "id": "vignesh",
+      "name": "Vignesh",
+      "role": "Systems & Database",
+      "year": "4th Year CSE",
+      "skills": {
+        "code": 8,
+        "design": 3,
+        "pitch": 4,
+        "reliability": 9
+      },
+      "strength": "Rock-Solid Databases",
+      "pastEvents": [
+        "PostgresJam: Zero-downtime schema migration under judge load",
+        "College ERP Sprint: Handled 1,200 concurrent queries cleanly"
+      ],
+      "hiddenTraitTitle": "Stage Shy Engineer",
+      "hiddenTrait": "Writes bulletproof migrations and refuses shortcuts, but freezes up if forced to lead judge Q&A.",
+      "phoneStatus": "busy",
+      "availabilityLabel": "Busy · Helping dad at shop",
+      "callReply": "Machan, konjam busy right now, finishing morning delivery tally. If you need a proper backend DB guard, tell me fast—I can hop in!",
+      "greeting": "No hacks, no `any`, commit the lockfile. Do that and we won't pray on stage.",
+      "portrait": null,
+      "initials": "VI",
+      "color": "#14b8a6",
+      "secondaryColor": "#134e4a",
+      "preferredTrack": "FinTech"
+    },
+    {
+      "id": "aisha",
+      "name": "Aisha",
+      "role": "Full-Stack & QA",
+      "year": "3rd Year IT",
+      "skills": {
+        "code": 8,
+        "design": 7,
+        "pitch": 8,
+        "reliability": 9
+      },
+      "strength": "Testing & Bug Hunts",
+      "pastEvents": [
+        "BuildForGood '25: Caught fatal auth bug 12 mins before demo",
+        "CodeWave: Runner-up · Full-Stack Resilience"
+      ],
+      "hiddenTraitTitle": "Careful Checker",
+      "hiddenTrait": "Eliminates live stage crashes with ruthless smoke tests—occasionally slows down reckless sprint shortcuts.",
+      "phoneStatus": "free",
+      "availabilityLabel": "Free · At campus gate",
+      "callReply": "Arjun! I'm already having filter coffee near XYZ College arch! Hurry up da, registration line is building fast!",
+      "greeting": "Count me in! First rule: green build means nothing until we test on airplane mode too.",
+      "portrait": null,
+      "initials": "AI",
+      "color": "#22d3ee",
+      "secondaryColor": "#164e63",
+      "preferredTrack": "AI & Agents"
+    },
+    {
+      "id": "ravi",
+      "name": "Ravi",
+      "role": "Hardware & Rapid Proto",
+      "year": "2nd Year EEE",
+      "skills": {
+        "code": 7,
+        "design": 5,
+        "pitch": 7,
+        "reliability": 6
+      },
+      "strength": "Backup Kits & Hustle",
+      "pastEvents": [
+        "IoT Spark '25: Saved Wi-Fi outage with custom hotspot rig",
+        "MakerFair Chennai: Built working sensor live in 4 hours"
+      ],
+      "hiddenTraitTitle": "Chaos Tinkerer",
+      "hiddenTrait": "Always packs power banks, adapters, and backup hotspots—but occasionally overwrites shared CSS when fixing fast.",
+      "phoneStatus": "free",
+      "availabilityLabel": "Free · Packing extension box",
+      "callReply": "Yei machan! Calling me for a 24-hour sprint? Say less! I'm bringing my 5G dongle, surge protector, AND biscuits!",
+      "greeting": "Relax bro, charger, HDMI, hotspot—ellam my bag la irukku. Let's cook!",
+      "portrait": null,
+      "initials": "RA",
+      "color": "#eab308",
+      "secondaryColor": "#713f12",
+      "preferredTrack": "Open Innovation"
+    },
+    {
+      "id": "nisha",
+      "name": "Nisha",
+      "role": "Strategy & Pitch Deck",
+      "year": "4th Year MBA-Tech",
+      "skills": {
+        "code": 6,
+        "design": 7,
+        "pitch": 9,
+        "reliability": 7
+      },
+      "strength": "Business Case & Slides",
+      "pastEvents": [
+        "FinPitch Chennai: Best Business Viability Award",
+        "InnoFest '25: Answered tough judge unit-economics Q&A flawlessly"
+      ],
+      "hiddenTraitTitle": "Deep Sleeper",
+      "hiddenTrait": "Hard to reach at 9 AM, yet unstoppable once seated with slides—turns strict business judges into fans.",
+      "phoneStatus": "no_answer",
+      "availabilityLabel": "No Answer · Voicemail",
+      "callReply": "...(Ringing... ringing... 'Hey this is Nisha, probably muted in morning lecture or dead asleep—leave a WhatsApp ping and I'll sprint in!')",
+      "greeting": "Sorry I missed your calls da! Show me the metrics and I'll crush the business judge's questions.",
+      "portrait": null,
+      "initials": "NI",
+      "color": "#c084fc",
+      "secondaryColor": "#581c87",
+      "preferredTrack": "FinTech"
+    }
+  ]
+}

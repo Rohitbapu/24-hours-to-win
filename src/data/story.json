@@ -1,0 +1,90 @@
+{
+  "title": "24 HOURS TO WIN",
+  "subtitle": "A 3D Chennai Hackathon Story",
+  "tagline": "Woke up at 09:05 AM. Registration closes in 30 minutes. 24 hours to win it all.",
+  "demoTimeLabel": "10:00 AM",
+  "acts": [
+    {
+      "id": 1,
+      "code": "ACT I",
+      "title": "Wake Up Late & Squad Draft",
+      "location": "Hostel Room 204 · 09:05 AM",
+      "clockStart": "09:05 AM",
+      "timeBudgetMinutes": 30,
+      "loadingTip": "Tip: Call 3 friends first, pick 3 balanced teammates + 1 reserve, and register before the 30:00 timer hits zero!"
+    },
+    {
+      "id": 2,
+      "code": "ACT II",
+      "title": "Arrival & Campus Rally",
+      "location": "XYZ College of Engineering, Chennai · 09:20 AM",
+      "clockStart": "09:20 AM",
+      "timeBudgetMinutes": 40,
+      "loadingTip": "Tip: Check in politely with staff, rally your squad, and grab cutting chai at Raju's tapri to boost Energy & Morale."
+    },
+    {
+      "id": 3,
+      "code": "ACT III",
+      "title": "Problem Statements & Scope",
+      "location": "Innovation Hall · 10:00 AM",
+      "clockStart": "10:00 AM",
+      "timeBudgetMinutes": 45,
+      "loadingTip": "Tip: Inspect all 3 Problem Statement Echoes, lock a realistic MVP scope, and pick a stack your squad actually knows."
+    },
+    {
+      "id": 4,
+      "code": "ACT IV",
+      "title": "24-Hour Build Sprint & Crises",
+      "location": "Kernel Build Floor · 02:00 AM",
+      "clockStart": "02:00 AM",
+      "timeBudgetMinutes": 25,
+      "loadingTip": "Tip: 'Paste AI Fix' saves seconds but hurts Stability and spawns mini-bugs. 'Read the Code' fixes crises cleanly—or call in your Reserve!"
+    },
+    {
+      "id": 5,
+      "code": "ACT V",
+      "title": "Live Demo & Awards Stage",
+      "location": "Main Auditorium · 10:00 AM (Day 2)",
+      "clockStart": "10:00 AM",
+      "timeBudgetMinutes": 10,
+      "loadingTip": "Tip: Technical, Business, and Strict judges score your live build, presentation clarity, and every shortcut you took."
+    }
+  ],
+  "endings": {
+    "win": {
+      "id": "win",
+      "badge": "ENDING 1 OF 5 · 1ST PLACE WINNER",
+      "title": "24 Hours to Win — Champions!",
+      "subtitle": "Zero console crashes. Standing ovation from all three judges.",
+      "body": "Your live build returned 200 OK in 38 ms, the scope stayed razor sharp, and every judge question—Technical, Business, and Strict—landed cleanly. Confetti explodes across XYZ College's Main Auditorium as your team lifts the Larpathon trophy. Masala chai at Raju's tapri tastes legendary today!"
+    },
+    "lucky": {
+      "id": "lucky",
+      "badge": "ENDING 2 OF 5 · CLUTCH FINALIST",
+      "title": "Lucky Escape",
+      "subtitle": "Two sweat drops, one live recovery, somehow onto the podium.",
+      "body": "A tiny flicker hit the projector mid-demo—half the squad stopped breathing—but your fast recovery and teamwork kept the app alive. The judges exchanged a nod: 'Not spotless, yet seriously resourceful under pressure.' You walk out as finalists with a great story and a list of TODOs to fix tonight."
+    },
+    "machine": {
+      "id": "machine",
+      "badge": "ENDING 3 OF 5 · CLASSIC MEME",
+      "title": "\"It Works On My Machine\"",
+      "subtitle": "The oldest sentence in computer science.",
+      "body": "Right on cue, the auditorium screen froze on a glowing 500 error while a lonely spinner rotated in silence. Instinct kicked in: you lifted your laptop toward Judge Verma and whispered, 'Sir... I swear it ran last night!' The hall burst into sympathetic applause and laughter. No trophy today—just instant meme fame."
+    },
+    "lose": {
+      "id": "lose",
+      "badge": "ENDING 4 OF 5 · ELIMINATED",
+      "title": "Crash & Burn on Stage",
+      "subtitle": "Every shortcut sent its invoice at the worst possible second.",
+      "body": "Exhausted teammates, rushed patches, and mounting technical debt collided right under the auditorium spotlights. The demo stalled, morale hit the floor, and the judges gently called time. Review your Choice-Cost Report below—next hackathon, discipline beats panic."
+    },
+    "missed_reg": {
+      "id": "missed_reg",
+      "badge": "ENDING 5 OF 5 · TOO LATE",
+      "title": "Registration Closed (00:00)",
+      "subtitle": "The desk shutter dropped before your team name hit the sheet.",
+      "body": "You blinked at the glowing 00:00 countdown in Hostel Room 204 as the WhatsApp group lit up: 'Check-in closed at 09:35 AM sharp!' Next time, skip the snooze button, call the squad faster, and submit your registration before the bell."
+    }
+  }
+}

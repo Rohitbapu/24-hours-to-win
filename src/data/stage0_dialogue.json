@@ -1,0 +1,56 @@
+{
+  "lines": [
+    {
+      "id": "s0_arjun_01",
+      "speaker": "Arjun",
+      "emotion": "shocked",
+      "text": "Aiyo! Nine-oh-five already?! Registration closes in thirty minutes da!",
+      "ttsText": "Aiyo! Nine oh five already? Registration closes in thirty minutes da!",
+      "voiceDesc": "Arjun, a 20-year-old South Indian male student, speaks urgently and shocked after waking up late, expressive natural Indian English pacing, close clean studio recording.",
+      "edgeVoice": "en-IN-PrabhatNeural",
+      "edgeRate": "+10%",
+      "edgePitch": "+2Hz",
+      "voiceFile": "./assets/voice/s0_arjun_01.wav",
+      "lipsyncFile": "./assets/voice/s0_arjun_01.lipsync.json"
+    },
+    {
+      "id": "s0_arjun_02",
+      "speaker": "Arjun",
+      "emotion": "tense",
+      "text": "Machan, phone charging at 18 percent... bus pass enga? Need to call the squad right now!",
+      "ttsText": "Machaan, phone charging at eighteen percent... bus pass yenga? Need to call the squad right now!",
+      "voiceDesc": "Arjun speaks in a tense, hurried 20-year-old South Indian male voice mixing Tamil and Indian English naturally, close crisp microphone, zero background noise.",
+      "edgeVoice": "en-IN-PrabhatNeural",
+      "edgeRate": "+8%",
+      "edgePitch": "+0Hz",
+      "voiceFile": "./assets/voice/s0_arjun_02.wav",
+      "lipsyncFile": "./assets/voice/s0_arjun_02.lipsync.json"
+    },
+    {
+      "id": "s0_arjun_03",
+      "speaker": "Arjun",
+      "emotion": "smug",
+      "text": "Scene illa. We have twenty-four hours to win this hackathon. First, hoodie on.",
+      "ttsText": "Scene illa. We have twenty four hours to win this hackathon. First, hoodie on.",
+      "voiceDesc": "Arjun speaks with determined, slightly smug confidence in a warm South Indian male student voice, clear articulation, clean dry recording.",
+      "edgeVoice": "en-IN-PrabhatNeural",
+      "edgeRate": "+2%",
+      "edgePitch": "-1Hz",
+      "voiceFile": "./assets/voice/s0_arjun_03.wav",
+      "lipsyncFile": "./assets/voice/s0_arjun_03.lipsync.json"
+    },
+    {
+      "id": "s0_arjun_04",
+      "speaker": "Arjun",
+      "emotion": "happy",
+      "text": "Ready! One good team, one solid demo, Chennai here we come!",
+      "ttsText": "Ready! One good team, one solid demo, Chennai here we come!",
+      "voiceDesc": "Arjun speaks happily and energetically in a 20-year-old South Indian male voice, smiling tone, crisp dry microphone recording.",
+      "edgeVoice": "en-IN-PrabhatNeural",
+      "edgeRate": "+6%",
+      "edgePitch": "+3Hz",
+      "voiceFile": "./assets/voice/s0_arjun_04.wav",
+      "lipsyncFile": "./assets/voice/s0_arjun_04.lipsync.json"
+    }
+  ]
+}

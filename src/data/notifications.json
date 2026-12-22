@@ -1,0 +1,222 @@
+{
+  "groupName": "24HrsToWin_Chennai_FINAL",
+  "messages": [
+    {
+      "id": "m1",
+      "trigger": "act1_start",
+      "sender": "Hostel Alarm",
+      "time": "09:05 AM",
+      "text": "12 missed alarms. XYZ College registration closes in 30:00 minutes!"
+    },
+    {
+      "id": "m2",
+      "trigger": "reg_countdown_start",
+      "sender": "Larpathon Desk",
+      "time": "09:05 AM",
+      "text": "REMINDER: Check-in & online registration closes at 09:35 AM sharp. No extensions."
+    },
+    {
+      "id": "m3",
+      "trigger": "reg_warning_10m",
+      "sender": "Larpathon Desk",
+      "time": "09:25 AM",
+      "text": "URGENT: 10 minutes remaining before registration portal locks!"
+    },
+    {
+      "id": "m4",
+      "trigger": "reg_done",
+      "sender": "Larpathon Desk",
+      "time": "09:18 AM",
+      "text": "Confirmed! Team badge queued at Main Arch Desk, XYZ College of Engineering."
+    },
+    {
+      "id": "m5",
+      "trigger": "missed_reg",
+      "sender": "Larpathon Desk",
+      "time": "09:35 AM",
+      "text": "Registration CLOSED. Sorry, teams arriving after 09:35 AM cannot enter."
+    },
+    {
+      "id": "m6",
+      "trigger": "act1_booted",
+      "sender": "Squad Chat",
+      "time": "09:16 AM",
+      "text": "Laptop charged, starter repo green! Grab charger & hoodies da!"
+    },
+    {
+      "id": "m7",
+      "trigger": "transport_auto",
+      "sender": "Anna Auto",
+      "time": "09:17 AM",
+      "text": "Meter + 40 extra machan, full shortcut via OMR! Hop in fast."
+    },
+    {
+      "id": "m8",
+      "trigger": "transport_bus",
+      "sender": "Chennai Bus Alert",
+      "time": "09:17 AM",
+      "text": "570 Bus delayed 6 mins near Signal—packed like sardines, saves cash though."
+    },
+    {
+      "id": "m9",
+      "trigger": "transport_metro",
+      "sender": "CMRL Alerts",
+      "time": "09:17 AM",
+      "text": "Blue Line on time. AC breeze + zero traffic jam!"
+    },
+    {
+      "id": "m10",
+      "trigger": "act2_start",
+      "sender": "XYZ Volunteer",
+      "time": "09:24 AM",
+      "text": "Welcome to XYZ College of Engineering, Chennai! Head to the Arch Check-in Desk."
+    },
+    {
+      "id": "m11",
+      "trigger": "act2_crash",
+      "sender": "Arjun (Draft)",
+      "time": "09:26 AM",
+      "text": "GUYS! Starter branch broke before opening bell—rally the squad ASAP!"
+    },
+    {
+      "id": "m12",
+      "trigger": "priya_clean",
+      "sender": "Priya",
+      "time": "09:31 AM",
+      "text": "Chai saved my life da. Backup API key safely loaded in .env.local!"
+    },
+    {
+      "id": "m13",
+      "trigger": "priya_alarm",
+      "sender": "Priya",
+      "time": "09:29 AM",
+      "text": "MY EARS. Fine, take the shared sandbox key—don't blame me if rate-limits hit."
+    },
+    {
+      "id": "m14",
+      "trigger": "priya_shortcut",
+      "sender": "API Gateway",
+      "time": "09:30 AM",
+      "text": "Warning: Temporary trial token active (low throughput, 10h expiry)."
+    },
+    {
+      "id": "m15",
+      "trigger": "karthik_clean",
+      "sender": "Karthik",
+      "time": "09:34 AM",
+      "text": "Okay fine router wasn't broken. Exact lockfile committed and verified!"
+    },
+    {
+      "id": "m16",
+      "trigger": "karthik_shortcut",
+      "sender": "CI Watcher",
+      "time": "09:33 AM",
+      "text": "ALERT: Unpinned caret dependencies (^) detected in package.json."
+    },
+    {
+      "id": "m17",
+      "trigger": "sam_clean",
+      "sender": "Sam",
+      "time": "09:38 AM",
+      "text": "GG lost the match but saved Dashboard.tsx cleanly. Semma comeback!"
+    },
+    {
+      "id": "m18",
+      "trigger": "sam_shortcut",
+      "sender": "Sam",
+      "time": "09:36 AM",
+      "text": "Wait you rewrote Dashboard.tsx? Hope you didn't drop the responsive props..."
+    },
+    {
+      "id": "m19",
+      "trigger": "act3_start",
+      "sender": "Mentor Bot",
+      "time": "10:00 AM",
+      "text": "Problem Statements unlocked! Inspect Echo clues, pick scope & stack."
+    },
+    {
+      "id": "m20",
+      "trigger": "scope_mvp",
+      "sender": "Mentor Ravi",
+      "time": "10:15 AM",
+      "text": "Smart call locking a crisp MVP. One flawless flow beats five half-baked tabs."
+    },
+    {
+      "id": "m21",
+      "trigger": "scope_ambitious",
+      "sender": "Mentor Ravi",
+      "time": "10:15 AM",
+      "text": "Bold scope... remember you only have 24 hours and hostel Wi-Fi is moody."
+    },
+    {
+      "id": "m22",
+      "trigger": "act4_start",
+      "sender": "Kernel Debug",
+      "time": "02:00 AM",
+      "text": "3 critical crises live: UI drift, API rate-limit & version mismatch. Paste AI carefully!"
+    },
+    {
+      "id": "m23",
+      "trigger": "crisis_merge",
+      "sender": "GitHub Actions",
+      "time": "02:11 AM",
+      "text": "CONFLICT (content): Merge conflict in src/App.tsx — resolve HEAD vs origin/main."
+    },
+    {
+      "id": "m24",
+      "trigger": "crisis_wifi",
+      "sender": "IT Helpdesk",
+      "time": "02:24 AM",
+      "text": "Hall Wi-Fi AP-03 dropped packets! Switch to mobile hotspot or offline mocks."
+    },
+    {
+      "id": "m25",
+      "trigger": "crisis_api_limit",
+      "sender": "API Monitor",
+      "time": "02:38 AM",
+      "text": "HTTP 429 Too Many Requests! Free-tier RPM limit exhausted."
+    },
+    {
+      "id": "m26",
+      "trigger": "crisis_tired",
+      "sender": "Squad Health",
+      "time": "03:05 AM",
+      "text": "Energy warning: teammate nodded off at the keyboard typing `zzzzzz;`!"
+    },
+    {
+      "id": "m27",
+      "trigger": "crisis_version_drift",
+      "sender": "CI Watcher",
+      "time": "03:12 AM",
+      "text": "Lockfile mismatch detected! Package auto-bumped to breaking major v5.0.0."
+    },
+    {
+      "id": "m28",
+      "trigger": "reserve_called",
+      "sender": "Reserve Member",
+      "time": "03:15 AM",
+      "text": "On my way with fresh chai & backup hotspot! Rest up, I'll take this sprint."
+    },
+    {
+      "id": "m29",
+      "trigger": "ai_paste",
+      "sender": "Copilot-ish",
+      "time": "03:20 AM",
+      "text": "// trust me bro, this patch compiles cleanly in my head"
+    },
+    {
+      "id": "m30",
+      "trigger": "act5_start",
+      "sender": "Event Organizer",
+      "time": "09:55 AM",
+      "text": "Main Auditorium calling next finalist team! Technical, Business & Strict judges seated."
+    },
+    {
+      "id": "m31",
+      "trigger": "act5_final_call",
+      "sender": "Stage Crew",
+      "time": "10:00 AM",
+      "text": "HDMI live! Mic check complete. You're on the big projector—good luck!"
+    }
+  ]
+}

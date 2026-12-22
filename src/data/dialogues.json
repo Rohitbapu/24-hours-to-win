@@ -1,0 +1,1147 @@
+{
+  "act1_intro": {
+    "id": "act1_intro",
+    "speaker": "Arjun",
+    "role": "Team Lead · 2nd Year CSE",
+    "emotion": "shocked",
+    "voiceFile": "./assets/voice/s0_arjun_01.wav",
+    "lipsyncFile": "./assets/voice/s0_arjun_01.lipsync.json",
+    "lines": [
+      "Aiyo! 09:05 AM already?! Twelve missed alarms, hostel fan spinning like a helicopter, and XYZ College registration closes in THIRTY MINUTES da!",
+      "First: call 3 friends to check who's free, draft 3 teammates + 1 reserve, pick our ride, and submit the registration before 00:00!"
+    ],
+    "choices": [
+      {
+        "id": "a1_start_rush",
+        "label": "Jump up, grab hoodie & start the 30-min clock!",
+        "tag": "CLEAN",
+        "next": null,
+        "effects": {
+          "setFlags": { "act1_started": true, "reg_countdown_start": true },
+          "moraleDelta": 4,
+          "energyDelta": 2
+        }
+      },
+      {
+        "id": "a1_start_snooze",
+        "label": "Take 30 seconds to breathe & drink water (-2m, +8 Energy, +5 Morale)",
+        "tag": "CLEAN",
+        "next": null,
+        "costNote": "Spent 2 calm minutes resetting before the sprint.",
+        "effects": {
+          "setFlags": { "act1_started": true, "reg_countdown_start": true, "calm_wakeup": true },
+          "timeDelta": -2,
+          "energyDelta": 8,
+          "moraleDelta": 5
+        }
+      }
+    ]
+  },
+  "act1_wakeup_call": {
+    "id": "act1_wakeup_call",
+    "speaker": "Arjun",
+    "role": "Hostel Room 204 · 09:05 AM",
+    "emotion": "tense",
+    "voiceFile": "./assets/voice/s0_arjun_02.wav",
+    "lipsyncFile": "./assets/voice/s0_arjun_02.lipsync.json",
+    "lines": [
+      "Machan, phone charging at 18 percent... bus pass enga? Need to call the squad right now!",
+      "Registration shuts at 09:35 AM sharp. No extensions—last year one team missed it by two minutes."
+    ],
+    "choices": [
+      {
+        "id": "a1_grab_powerbank",
+        "label": "Grab charger + power bank (+6 Stability, -1m)",
+        "tag": "CLEAN",
+        "effects": {
+          "timeDelta": -1,
+          "stabilityDelta": 6,
+          "addItem": "Power Bank & Charger",
+          "setFlags": { "packed_charger": true }
+        }
+      },
+      {
+        "id": "a1_skip_charger",
+        "label": "Leave charger behind, sprint immediately (Shortcut: -6 Stability)",
+        "tag": "SHORTCUT",
+        "costNote": "Left power bank in hostel — battery risk later.",
+        "effects": {
+          "stabilityDelta": -6,
+          "addShortcut": "Left laptop power bank in Hostel Room 204",
+          "setFlags": { "skipped_charger": true }
+        }
+      }
+    ]
+  },
+  "act1_phone_prep": {
+    "id": "act1_phone_prep",
+    "speaker": "Arjun",
+    "role": "Team Lead · Phone Check",
+    "emotion": "tense",
+    "lines": [
+      "Ten seniors and classmates in contacts. Some are free, some busy, some might not even pick up.",
+      "Let's call 3 friends first to see their real status before locking the squad!"
+    ],
+    "choices": [
+      {
+        "id": "a1_open_phone_calls",
+        "label": "Dial 3 friends now",
+        "tag": "CLEAN",
+        "effects": { "setFlags": { "phone_prep_done": true } }
+      }
+    ]
+  },
+  "act1_squad_ready": {
+    "id": "act1_squad_ready",
+    "speaker": "Arjun",
+    "role": "Squad Locked · Hostel Room 204",
+    "emotion": "smug",
+    "voiceFile": "./assets/voice/s0_arjun_03.wav",
+    "lipsyncFile": "./assets/voice/s0_arjun_03.lipsync.json",
+    "lines": [
+      "Scene illa! Three starters plus one backup reserve—we've got twenty-four hours to win this hackathon.",
+      "Next: pick how we're reaching XYZ College of Engineering, Chennai!"
+    ],
+    "choices": [
+      {
+        "id": "a1_squad_hype",
+        "label": "Drop a hyped Tanglish message in the group (+8 Morale, +4 Presentation)",
+        "tag": "CLEAN",
+        "effects": { "moraleDelta": 8, "presentationDelta": 4, "setFlags": { "squad_hyped": true } }
+      },
+      {
+        "id": "a1_squad_checklist",
+        "label": "Share Git repo + env checklist upfront (+8 Stability, +3 Morale)",
+        "tag": "CLEAN",
+        "effects": { "stabilityDelta": 8, "moraleDelta": 3, "setFlags": { "shared_checklist": true } }
+      }
+    ]
+  },
+  "act1_transport_choice": {
+    "id": "act1_transport_choice",
+    "speaker": "Arjun",
+    "role": "Leaving Hostel · Transport Call",
+    "lines": [
+      "Outer Ring Road traffic is building already. Registration window is ticking—how do we reach XYZ College?"
+    ],
+    "choices": [
+      {
+        "id": "a1_take_auto",
+        "label": "Split a Share Auto via OMR shortcut (-4m, -4 Energy, +6 Morale)",
+        "tag": "CLEAN",
+        "costNote": "Auto shortcut got us there fast with squad banter.",
+        "effects": {
+          "timeDelta": -4,
+          "energyDelta": -4,
+          "moraleDelta": 6,
+          "addItem": "Auto Receipt (OMR)",
+          "setFlags": { "transport": "auto", "transport_chosen": true }
+        }
+      },
+      {
+        "id": "a1_take_bus",
+        "label": "Catch 570 MTC Bus (-10m, -12 Energy, +2 Innovation from eavesdropping pitch talk)",
+        "tag": "RISKY",
+        "costNote": "Crowded bus drained time and energy.",
+        "effects": {
+          "timeDelta": -10,
+          "energyDelta": -12,
+          "innovationDelta": 2,
+          "moraleDelta": -3,
+          "addItem": "570 Bus Ticket",
+          "setFlags": { "transport": "bus", "transport_chosen": true }
+        }
+      },
+      {
+        "id": "a1_take_metro",
+        "label": "Sprint to Metro Blue Line (-6m, +4 Energy, +6 Morale)",
+        "tag": "CLEAN",
+        "costNote": "AC Metro kept energy fresh for coding.",
+        "effects": {
+          "timeDelta": -6,
+          "energyDelta": 4,
+          "moraleDelta": 6,
+          "addItem": "CMRL QR Ticket",
+          "setFlags": { "transport": "metro", "transport_chosen": true }
+        }
+      }
+    ]
+  },
+  "act1_reg_ready": {
+    "id": "act1_reg_ready",
+    "speaker": "Arjun",
+    "role": "Registration Confirmed!",
+    "emotion": "happy",
+    "voiceFile": "./assets/voice/s0_arjun_04.wav",
+    "lipsyncFile": "./assets/voice/s0_arjun_04.lipsync.json",
+    "lines": [
+      "BOOM! Slot confirmed! One good team, one solid demo—XYZ College Chennai, here we come!"
+    ],
+    "choices": [
+      {
+        "id": "a1_head_to_campus",
+        "label": "Leave Hostel → Head to Campus Gate (Act II)",
+        "tag": "CLEAN",
+        "effects": { "setFlags": { "act1_complete": true }, "moraleDelta": 6 }
+      }
+    ]
+  },
+  "act1_priya_clue": {
+    "id": "act1_priya_clue",
+    "speaker": "Priya",
+    "role": "Backend & APIs",
+    "lines": [
+      "Oh hey, that sticky note? Don't stress about the `.env` file, machan.",
+      "I grabbed a free 10-hour trial API key at 9:00 PM sharp so we wouldn't burn card limits. Wait—9 PM plus 10 hours is... eh, math is tomorrow's problem!"
+    ],
+    "choices": [
+      {
+        "id": "a1_priya_ok",
+        "label": "Got it, looks fine! (Ignore TTL)",
+        "tag": "RISKY",
+        "costNote": "Skipped checking trial API key expiry.",
+        "effects": { "setFlags": { "planted_api_detail": true }, "stabilityDelta": -2 }
+      },
+      {
+        "id": "a1_priya_ttl",
+        "label": "Wait... isn't that expiring at 7:00 AM?! (+6 Stability)",
+        "tag": "CLEAN",
+        "effects": { "setFlags": { "planted_api_detail": true, "noticed_ttl_early": true }, "stabilityDelta": 6 }
+      }
+    ]
+  },
+  "act1_karthik_clue": {
+    "id": "act1_karthik_clue",
+    "speaker": "Karthik",
+    "role": "DevOps & Packages",
+    "lines": [
+      "Relax bro, I kept `\"^4.18.0\"` in `package.json` with an auto-update cron on hostel Wi-Fi.",
+      "Always running the freshest library version! What's the worst a breaking bump at 3 AM could do?"
+    ],
+    "choices": [
+      {
+        "id": "a1_karthik_ok",
+        "label": "Fresh deps = fast code, nice!",
+        "tag": "RISKY",
+        "costNote": "Accepted unpinned caret dependencies.",
+        "effects": { "setFlags": { "planted_pkg_detail": true }, "stabilityDelta": -2 }
+      },
+      {
+        "id": "a1_karthik_lock",
+        "label": "Commit `package-lock.json` right now da! (+6 Stability)",
+        "tag": "CLEAN",
+        "effects": { "setFlags": { "planted_pkg_detail": true, "warned_lockfile": true }, "stabilityDelta": 6 }
+      }
+    ]
+  },
+  "act1_sam_clue": {
+    "id": "act1_sam_clue",
+    "speaker": "Sam",
+    "role": "Frontend & UI",
+    "lines": [
+      "Yo, I tweaked the hero gradient in `Dashboard.tsx`—okay I didn't hit save yet, just keeping the tab open!",
+      "See that glowing amber dot next to the filename? Shows active hustle, right?"
+    ],
+    "choices": [
+      {
+        "id": "a1_sam_ok",
+        "label": "Classic Sam. Don't forget to save!",
+        "effects": { "setFlags": { "planted_ui_detail": true }, "stabilityDelta": 2 }
+      },
+      {
+        "id": "a1_sam_save",
+        "label": "Press Ctrl+S & push a clean commit (+5 Stability)",
+        "tag": "CLEAN",
+        "effects": { "setFlags": { "planted_ui_detail": true, "warned_unsaved": true }, "stabilityDelta": 5 }
+      }
+    ]
+  },
+  "act1_laptop_boot": {
+    "id": "act1_laptop_boot",
+    "speaker": "Arjun",
+    "role": "Team Lead · Starter Repo Check",
+    "lines": [
+      "Moment of truth: `npm run dev`...",
+      "Compiling... 200 OK... Starter template booted cleanly! Zero warnings. Scene illa!"
+    ],
+    "choices": [
+      {
+        "id": "a1_boot_ok",
+        "label": "Nice! Pack laptop & continue (+5 Stability, +4 Morale)",
+        "tag": "CLEAN",
+        "effects": { "setFlags": { "act1_booted": true }, "stabilityDelta": 5, "moraleDelta": 4 }
+      }
+    ]
+  },
+  "act1_celebration": {
+    "id": "act1_celebration",
+    "speaker": "Squad",
+    "role": "Hostel Room 204",
+    "lines": [
+      "BOOM! WE ARE WINNING THIS THING! Cutting chai on me tomorrow after we lift the trophy!",
+      "Quick—submit registration before the countdown hits zero!"
+    ],
+    "choices": [
+      {
+        "id": "a1_celeb_done",
+        "label": "Lock in registration & roll out!",
+        "tag": "CLEAN",
+        "effects": { "setFlags": { "act1_complete": true } }
+      }
+    ]
+  },
+  "act2_crash_intro": {
+    "id": "act2_crash_intro",
+    "speaker": "Arjun",
+    "role": "XYZ College of Engineering · 09:22 AM",
+    "lines": [
+      "Made it inside XYZ College arch gate! Wait—just opened the starter branch on laptop and... RED TEXT EVERYWHERE!",
+      "`401 API_KEY_EXPIRED`, `v5 schema mismatch`, `DemoView is undefined`! Check in at the desk politely, rally the squad, and grab chai before 10:00 AM!"
+    ],
+    "choices": [
+      {
+        "id": "a2_begin_rally",
+        "label": "Rally the squad & fix check-in first!",
+        "tag": "CLEAN",
+        "effects": { "setFlags": { "act2_crash_seen": true } }
+      }
+    ]
+  },
+  "act2_arrival_gate": {
+    "id": "act2_arrival_gate",
+    "speaker": "Arjun",
+    "role": "XYZ College Main Arch · Chennai",
+    "lines": [
+      "Look at that banner: 'LARPATHON — 24 HOURS TO WIN · XYZ COLLEGE OF ENGINEERING'. Hundreds of hackers streaming in already!",
+      "How do we handle the crowded front gate?"
+    ],
+    "choices": [
+      {
+        "id": "a2_gate_polite",
+        "label": "Queue neatly with ID cards ready (+4 Morale, +4 Presentation, -3m)",
+        "tag": "CLEAN",
+        "effects": {
+          "timeDelta": -3,
+          "moraleDelta": 4,
+          "presentationDelta": 4,
+          "setFlags": { "gate_polite": true }
+        }
+      },
+      {
+        "id": "a2_gate_sprint",
+        "label": "Weave around the queue straight to the desk (Shortcut: -6 Morale, -1m)",
+        "tag": "SHORTCUT",
+        "costNote": "Volunteer noted your rushed attitude at check-in.",
+        "effects": {
+          "timeDelta": -1,
+          "moraleDelta": -6,
+          "presentationDelta": -4,
+          "addShortcut": "Skipped orderly check-in queue at XYZ College gate",
+          "setFlags": { "gate_rushed": true }
+        }
+      }
+    ]
+  },
+  "act2_checkin_desk": {
+    "id": "act2_checkin_desk",
+    "speaker": "Ms. Kavitha",
+    "role": "Event Coordinator · Check-In Desk",
+    "lines": [
+      "Good morning! Welcome to XYZ College of Engineering, Chennai. May I verify your college ID cards and track selection please?",
+      "Remember: problem statements release at 10:00 AM sharp in Innovation Hall, and judging tomorrow is strictly live-demo first."
+    ],
+    "choices": [
+      {
+        "id": "a2_checkin_respectful",
+        "label": "\"Good morning ma'am, all IDs and team details ready!\" (+6 Morale, +6 Presentation)",
+        "tag": "CLEAN",
+        "effects": {
+          "moraleDelta": 6,
+          "presentationDelta": 6,
+          "addItem": "Finalist Badge Pack",
+          "setFlags": { "checkin_done": true, "staff_impressed": true }
+        }
+      },
+      {
+        "id": "a2_checkin_hurried",
+        "label": "\"Ma'am fast-ah badge kudukunga, Wi-Fi password enna?\" (-4 Presentation, -1m)",
+        "tag": "RISKY",
+        "costNote": "Hurried check-in gave a rough first impression to organizers.",
+        "effects": {
+          "timeDelta": -1,
+          "presentationDelta": -4,
+          "addItem": "Finalist Badge Pack",
+          "setFlags": { "checkin_done": true }
+        }
+      }
+    ]
+  },
+  "act2_organiser_brief": {
+    "id": "act2_organiser_brief",
+    "speaker": "Prof. Natarajan",
+    "role": "Faculty Convenor · XYZ College",
+    "lines": [
+      "Good morning, teams. Twenty-four hours tests engineering clarity—not sleepless shortcuts. Keep your commits clean, respect your teammates, and remember our mentors sit on the floor till midnight."
+    ],
+    "choices": [
+      {
+        "id": "a2_brief_listen",
+        "label": "\"Thank you sir, we'll keep a clean build!\" (+5 Stability, +3 Morale)",
+        "tag": "CLEAN",
+        "effects": { "stabilityDelta": 5, "moraleDelta": 3, "setFlags": { "brief_heard": true } }
+      },
+      {
+        "id": "a2_brief_skip",
+        "label": "Slip away to claim corner power-outlet seats (+5 Energy, -3 Presentation)",
+        "tag": "RISKY",
+        "costNote": "Missed organizer judging rubric hint to grab sockets.",
+        "effects": { "energyDelta": 5, "presentationDelta": -3, "setFlags": { "got_power_seats": true } }
+      }
+    ]
+  },
+  "act2_priya_meet": {
+    "id": "act2_priya_meet",
+    "speaker": "Priya",
+    "role": "Backend & APIs · Campus Courtyard",
+    "lines": [
+      "Aiyo Arjun! That starter `.env` key died at 7 AM sharp! My clean backup API console key is right inside my laptop bag.",
+      "How do you handle the backend sync with her?"
+    ],
+    "choices": [
+      {
+        "id": "a2_priya_clean",
+        "label": "Offer hot masala chai & verify backup key together (-8m, -8 Energy, +12 Stability, +6 Morale)",
+        "tag": "CLEAN",
+        "effects": {
+          "timeDelta": -8,
+          "energyDelta": -8,
+          "moraleDelta": 6,
+          "stabilityDelta": 12,
+          "addItem": "Backup API Key",
+          "setFlags": { "priya_done": true, "priya_method": "clean" }
+        }
+      },
+      {
+        "id": "a2_priya_alarm",
+        "label": "Grab the flaky shared sandbox key quickly (-3m, -6 Stability, -4 Morale)",
+        "tag": "RISKY",
+        "costNote": "Shared sandbox key prone to 429 rate limits.",
+        "effects": {
+          "timeDelta": -3,
+          "energyDelta": -4,
+          "moraleDelta": -4,
+          "stabilityDelta": -6,
+          "addItem": "Flaky Shared Key",
+          "setFlags": { "priya_done": true, "priya_method": "alarm", "shortcut_priya": true }
+        }
+      },
+      {
+        "id": "a2_priya_shortcut",
+        "label": "Hardcode a temporary mock key solo (Shortcut: -2m, -12 Stability)",
+        "tag": "SHORTCUT",
+        "costNote": "Used hasty temp API key instead of verified backup.",
+        "effects": {
+          "timeDelta": -2,
+          "stabilityDelta": -12,
+          "innovationDelta": -4,
+          "addItem": "Temp Trial Key",
+          "addShortcut": "Used hasty temp API key instead of verified backup",
+          "setFlags": { "priya_done": true, "priya_method": "shortcut", "shortcut_priya": true }
+        }
+      }
+    ]
+  },
+  "act2_karthik_meet": {
+    "id": "act2_karthik_meet",
+    "speaker": "Karthik",
+    "role": "DevOps & Packages · Behind the Chai Tapri",
+    "lines": [
+      "Bro! Bro! I swear I tried pushing `package-lock.json`! Massive network issue—*hides cold chai cup behind the router*.",
+      "Hotspot is at 4% battery and packages are drifting!"
+    ],
+    "choices": [
+      {
+        "id": "a2_karthik_clean",
+        "label": "Tether your phone & pin exact versions together (-10m, -10 Energy, +12 Stability)",
+        "tag": "CLEAN",
+        "effects": {
+          "timeDelta": -10,
+          "energyDelta": -10,
+          "stabilityDelta": 12,
+          "moraleDelta": 4,
+          "addItem": "package-lock.json",
+          "setFlags": { "karthik_done": true, "karthik_method": "clean" }
+        }
+      },
+      {
+        "id": "a2_karthik_bribe",
+        "label": "Bribe with Maggi coupon for a partial lockfile (-5m, -4 Stability)",
+        "tag": "RISKY",
+        "costNote": "Only pinned top-level dependencies; transitive drift remains.",
+        "effects": {
+          "timeDelta": -5,
+          "energyDelta": -4,
+          "stabilityDelta": -4,
+          "addItem": "Partial Lockfile",
+          "setFlags": { "karthik_done": true, "karthik_method": "bribe" }
+        }
+      },
+      {
+        "id": "a2_karthik_shortcut",
+        "label": "Copy unpinned config yourself (Shortcut: -3m, -14 Stability)",
+        "tag": "SHORTCUT",
+        "costNote": "Skipped pinned lockfile — version drift risk on stage!",
+        "effects": {
+          "timeDelta": -3,
+          "stabilityDelta": -14,
+          "addItem": "Unpinned package.json",
+          "addShortcut": "Skipped pinned package-lock.json",
+          "setFlags": { "karthik_done": true, "karthik_method": "shortcut", "shortcut_karthik": true }
+        }
+      }
+    ]
+  },
+  "act2_sam_meet": {
+    "id": "act2_sam_meet",
+    "speaker": "Sam",
+    "role": "Frontend & UI · Courtyard Bench",
+    "lines": [
+      "HOLD ON MACHAN, 1v2 CLUTCH—oh hey Arjun! Yeah `Dashboard.tsx` branch is right here, just let me finish this round in 15 mins!",
+      "He is definitely not finishing in 15 minutes."
+    ],
+    "choices": [
+      {
+        "id": "a2_sam_clean",
+        "label": "Negotiate calmly & safely export the local commit (-8m, -8 Energy, +12 Stability, +6 Presentation)",
+        "tag": "CLEAN",
+        "effects": {
+          "timeDelta": -8,
+          "energyDelta": -8,
+          "stabilityDelta": 12,
+          "presentationDelta": 6,
+          "addItem": "Dashboard.tsx (Clean)",
+          "setFlags": { "sam_done": true, "sam_method": "clean" }
+        }
+      },
+      {
+        "id": "a2_sam_unplug",
+        "label": "Flip his hotspot OFF dramatically (-4m, -6 Stability, -6 Morale)",
+        "tag": "RISKY",
+        "costNote": "Roughly cut match; teammate morale dipped.",
+        "effects": {
+          "timeDelta": -4,
+          "energyDelta": -4,
+          "moraleDelta": -6,
+          "stabilityDelta": -6,
+          "addItem": "Dashboard.tsx (Draft)",
+          "setFlags": { "sam_done": true, "sam_method": "unplug", "shortcut_sam": true }
+        }
+      },
+      {
+        "id": "a2_sam_shortcut",
+        "label": "Rewrite the UI hastily yourself (Shortcut: -3m, -14 Stability)",
+        "tag": "SHORTCUT",
+        "costNote": "Patched UI solo; dropped responsive layout checks.",
+        "effects": {
+          "timeDelta": -3,
+          "stabilityDelta": -14,
+          "presentationDelta": -6,
+          "addItem": "Speedrun UI Patch",
+          "addShortcut": "Patched frontend UI solo instead of recovering teammate branch",
+          "setFlags": { "sam_done": true, "sam_method": "shortcut", "shortcut_sam": true }
+        }
+      }
+    ]
+  },
+  "act2_chai_pickup": {
+    "id": "act2_chai_pickup",
+    "speaker": "Raju Bhaiya",
+    "role": "Campus Chai Tapri",
+    "lines": [
+      "Arre Arjun bhai, looking like a sleepy penguin before 10 AM! Take this hot cutting masala chai—best debugging tool in Chennai."
+    ],
+    "choices": [
+      {
+        "id": "a2_chai_squad",
+        "label": "Order cutting chai for the whole squad (+30 Energy, +12 Morale)",
+        "tag": "CLEAN",
+        "effects": {
+          "energyDelta": 30,
+          "moraleDelta": 12,
+          "addItem": "Masala Chai Round",
+          "setFlags": { "got_chai": true }
+        }
+      },
+      {
+        "id": "a2_chai_double",
+        "label": "Grab double ginger tea solo & sprint (+18 Energy, +4 Morale)",
+        "effects": {
+          "energyDelta": 18,
+          "moraleDelta": 4,
+          "addItem": "Ginger Chai",
+          "setFlags": { "got_chai": true }
+        }
+      }
+    ]
+  },
+  "act3_intro": {
+    "id": "act3_intro",
+    "speaker": "Arjun",
+    "role": "Innovation Hall · 10:00 AM",
+    "lines": [
+      "Ten o'clock sharp! Problem statements just dropped on the big hall screen.",
+      "Three glowing Echo Clues highlight past hackathon traps—inspect all 3, then lock our Problem Statement, Roles, Scope, and Tech Stack!"
+    ],
+    "choices": [
+      {
+        "id": "a3_start_echoes",
+        "label": "Inspect the 3 Echo Clues & scope smartly!",
+        "tag": "CLEAN",
+        "effects": { "setFlags": { "act3_started": true } }
+      }
+    ]
+  },
+  "act3_problem_select": {
+    "id": "act3_problem_select",
+    "speaker": "Squad",
+    "role": "10:05 AM · Problem Statement Lock",
+    "lines": [
+      "Three problem briefs stand out on the board. Which one are we building for the next 24 hours?"
+    ],
+    "choices": [
+      {
+        "id": "a3_ps_campus",
+        "label": "Smart Campus Pulse — Live canteen & bus ETA (+10 Innovation, +6 Stability)",
+        "tag": "CLEAN",
+        "effects": {
+          "setProblemStatement": "ps_campus",
+          "innovationDelta": 10,
+          "stabilityDelta": 6,
+          "presentationDelta": 6,
+          "setFlags": { "problem_selected": true }
+        }
+      },
+      {
+        "id": "a3_ps_health",
+        "label": "AI Health Triage Copilot — Tanglish voice triage (+18 Innovation, -4 Stability)",
+        "tag": "RISKY",
+        "costNote": "Ambitious AI triage raises API & hallucination risk.",
+        "effects": {
+          "setProblemStatement": "ps_health",
+          "innovationDelta": 18,
+          "stabilityDelta": -4,
+          "presentationDelta": 8,
+          "setFlags": { "problem_selected": true }
+        }
+      },
+      {
+        "id": "a3_ps_fintech",
+        "label": "Micro-Save Student Wallet — UPI budget guard (+14 Innovation, +2 Stability)",
+        "tag": "CLEAN",
+        "effects": {
+          "setProblemStatement": "ps_fintech",
+          "innovationDelta": 14,
+          "stabilityDelta": 2,
+          "presentationDelta": 6,
+          "setFlags": { "problem_selected": true }
+        }
+      }
+    ]
+  },
+  "act3_role_assign": {
+    "id": "act3_role_assign",
+    "speaker": "Arjun",
+    "role": "10:15 AM · Role Ownership",
+    "lines": [
+      "How do we split Frontend, Backend/API, and Pitch/QA ownership across the squad?"
+    ],
+    "choices": [
+      {
+        "id": "a3_roles_clear",
+        "label": "Assign clear single owners per module (+10 Skill Coverage, +8 Morale, +6 Stability)",
+        "tag": "CLEAN",
+        "effects": {
+          "skillCoverageDelta": 10,
+          "moraleDelta": 8,
+          "stabilityDelta": 6,
+          "setFlags": { "roles_assigned": "clear" }
+        }
+      },
+      {
+        "id": "a3_roles_freeforall",
+        "label": "Everyone pushes straight to `main` together (Shortcut: -10 Stability, +4 Energy)",
+        "tag": "SHORTCUT",
+        "costNote": "No branch ownership caused late-night merge chaos.",
+        "effects": {
+          "stabilityDelta": -10,
+          "moraleDelta": -5,
+          "energyDelta": 4,
+          "addShortcut": "Allowed everyone to push directly to main without roles",
+          "setFlags": { "roles_assigned": "chaos", "crisis_merge_boost": true }
+        }
+      },
+      {
+        "id": "a3_roles_solo",
+        "label": "Carry architecture solo while others make slides (-14 Energy, +6 Presentation)",
+        "tag": "RISKY",
+        "costNote": "Solo coding bottleneck drained Arjun's energy.",
+        "effects": {
+          "energyDelta": -14,
+          "presentationDelta": 6,
+          "moraleDelta": -4,
+          "setFlags": { "roles_assigned": "solo" }
+        }
+      }
+    ]
+  },
+  "act3_scope_choice": {
+    "id": "act3_scope_choice",
+    "speaker": "Mentor Ravi",
+    "role": "10:25 AM · Scope Check",
+    "lines": [
+      "Quick mentor pulse check: you have 24 hours, tired eyes by 2 AM, and a 3-minute live demo tomorrow. What's your scope?"
+    ],
+    "choices": [
+      {
+        "id": "a3_scope_mvp",
+        "label": "Razor-Sharp MVP — 1 flawless live end-to-end flow (+12 Stability, +8 Presentation)",
+        "tag": "CLEAN",
+        "effects": {
+          "setScope": "mvp",
+          "stabilityDelta": 12,
+          "presentationDelta": 8,
+          "innovationDelta": 4,
+          "setFlags": { "scope_mvp": true }
+        }
+      },
+      {
+        "id": "a3_scope_balanced",
+        "label": "Balanced Core + 1 wow feature (+8 Innovation, +4 Stability, -4 Energy)",
+        "tag": "CLEAN",
+        "effects": {
+          "setScope": "balanced",
+          "innovationDelta": 8,
+          "stabilityDelta": 4,
+          "energyDelta": -4,
+          "setFlags": { "scope_balanced": true }
+        }
+      },
+      {
+        "id": "a3_scope_ambitious",
+        "label": "Everything! Web + Mobile + Blockchain + Voice Agent (Shortcut: +16 Innovation, -14 Stability)",
+        "tag": "SHORTCUT",
+        "costNote": "Severe scope creep starved testing before judging.",
+        "effects": {
+          "setScope": "ambitious",
+          "innovationDelta": 16,
+          "stabilityDelta": -14,
+          "energyDelta": -10,
+          "addShortcut": "Over-scoped 4 extra half-baked features",
+          "setFlags": { "scope_ambitious": true }
+        }
+      }
+    ]
+  },
+  "act3_stack_choice": {
+    "id": "act3_stack_choice",
+    "speaker": "Arjun",
+    "role": "10:35 AM · Tech Stack Pick",
+    "lines": [
+      "Time to `git init`. Do we bet on a battle-tested stack or chase hype at 10:35 AM?"
+    ],
+    "choices": [
+      {
+        "id": "a3_stack_proven",
+        "label": "Proven TypeScript + Vite + SQLite/Postgres (+12 Stability, +4 Energy)",
+        "tag": "CLEAN",
+        "effects": {
+          "setTechStack": "TypeScript + Vite + Postgres",
+          "stabilityDelta": 12,
+          "energyDelta": 4,
+          "setFlags": { "stack_chosen": "proven" }
+        }
+      },
+      {
+        "id": "a3_stack_bleeding",
+        "label": "Brand-new beta framework released last Tuesday (+12 Innovation, -10 Stability)",
+        "tag": "RISKY",
+        "costNote": "Alpha docs cost debugging hours at 2 AM.",
+        "effects": {
+          "setTechStack": "Bleeding-Edge Alpha Stack",
+          "innovationDelta": 12,
+          "stabilityDelta": -10,
+          "energyDelta": -6,
+          "setFlags": { "stack_chosen": "bleeding" }
+        }
+      },
+      {
+        "id": "a3_stack_stitch",
+        "label": "Stitch 6 unverified templates with AI paste (Shortcut: -14 Stability, +4 Innovation)",
+        "tag": "SHORTCUT",
+        "costNote": "Unmaintained template mashup broke imports in sprint.",
+        "effects": {
+          "setTechStack": "Stitched Template Mashup",
+          "stabilityDelta": -14,
+          "innovationDelta": 4,
+          "addShortcut": "Stitched incompatible templates without reading code",
+          "setFlags": { "stack_chosen": "stitch" }
+        }
+      }
+    ]
+  },
+  "act3_portal_ready": {
+    "id": "act3_portal_ready",
+    "speaker": "Arjun",
+    "role": "Build Floor Unlocked!",
+    "lines": [
+      "All three Echo Traps exposed and plan locked! The cyan Build Sprint portal is glowing bright.",
+      "Time to dive into the 24-hour coding gauntlet—let's ship something rock solid!"
+    ],
+    "choices": [
+      {
+        "id": "a3_enter_sprint",
+        "label": "Enter 24-Hour Build Sprint (Act IV)",
+        "tag": "CLEAN",
+        "effects": { "setFlags": { "act3_complete": true } }
+      }
+    ]
+  },
+  "act4_intro": {
+    "id": "act4_intro",
+    "speaker": "SYSTEM",
+    "role": "KERNEL BUILD FLOOR · 02:00 AM",
+    "lines": [
+      "Welcome inside the 24-hour sprint! Three core districts are blinking red: Frontend (cyan), API (amber), and Database (emerald).",
+      "Approach each Bug creature: 'Paste AI Fix' resolves instantly but drops Stability and spawns 2 mini-bugs. 'Read the Code' fixes it cleanly forever—and don't forget your Reserve member!"
+    ],
+    "choices": [
+      {
+        "id": "a4_begin_sprint",
+        "label": "Debug all 3 districts!",
+        "tag": "CLEAN",
+        "effects": { "setFlags": { "act4_started": true } }
+      }
+    ]
+  },
+  "act4_crisis_merge": {
+    "id": "act4_crisis_merge",
+    "speaker": "GitHub Actions",
+    "role": "02:11 AM · Merge Conflict Alert",
+    "lines": [
+      "CONFLICT (content): `<<<<<<< HEAD` detected inside `src/App.tsx`! Both UI and ErrorBoundary touched the same block."
+    ],
+    "choices": [
+      {
+        "id": "a4_merge_careful",
+        "label": "Read diff line-by-line & merge both cleanly (-4m, +8 Stability, +4 Morale)",
+        "tag": "CLEAN",
+        "effects": {
+          "timeDelta": -4,
+          "stabilityDelta": 8,
+          "moraleDelta": 4,
+          "setFlags": { "crisis_merge": true, "merge_resolved": "clean" }
+        }
+      },
+      {
+        "id": "a4_merge_force",
+        "label": "Smash 'Accept Mine' & `git push --force` (Shortcut: -12 Stability, -8 Morale)",
+        "tag": "SHORTCUT",
+        "costNote": "Force-push wiped teammate validation code.",
+        "effects": {
+          "stabilityDelta": -12,
+          "moraleDelta": -8,
+          "addShortcut": "Force-pushed over teammate's merge conflict changes",
+          "setFlags": { "crisis_merge": true, "merge_resolved": "force" }
+        }
+      }
+    ]
+  },
+  "act4_crisis_wifi": {
+    "id": "act4_crisis_wifi",
+    "speaker": "IT Helpdesk",
+    "role": "02:24 AM · Wi-Fi Outage",
+    "lines": [
+      "Hall Wi-Fi AP-03 just died! `npm install` hangs and live fetch requests are timing out."
+    ],
+    "choices": [
+      {
+        "id": "a4_wifi_hotspot",
+        "label": "Switch to mobile hotspot + add 3s cached offline fallback (+10 Stability, -4 Energy)",
+        "tag": "CLEAN",
+        "effects": {
+          "stabilityDelta": 10,
+          "energyDelta": -4,
+          "innovationDelta": 4,
+          "setFlags": { "crisis_wifi": true, "wifi_resolved": "fallback" }
+        }
+      },
+      {
+        "id": "a4_wifi_wait",
+        "label": "Refresh the router aggressively & hardcode static arrays (Shortcut: -10 Stability)",
+        "tag": "SHORTCUT",
+        "costNote": "Replaced real API calls with static hard-coded demo data.",
+        "effects": {
+          "stabilityDelta": -10,
+          "presentationDelta": -6,
+          "addShortcut": "Hardcoded static JSON during Wi-Fi outage",
+          "setFlags": { "crisis_wifi": true, "wifi_resolved": "mock" }
+        }
+      }
+    ]
+  },
+  "act4_crisis_api_limit": {
+    "id": "act4_crisis_api_limit",
+    "speaker": "API Monitor",
+    "role": "02:38 AM · HTTP 429 Alert",
+    "lines": [
+      "Free-tier rate limit exhausted! Every live prompt hit now returns 429 Too Many Requests."
+    ],
+    "choices": [
+      {
+        "id": "a4_api_cache",
+        "label": "Add response caching + backup rotated key (+10 Stability, +5 Innovation)",
+        "tag": "CLEAN",
+        "effects": {
+          "stabilityDelta": 10,
+          "innovationDelta": 5,
+          "setFlags": { "crisis_api_limit": true }
+        }
+      },
+      {
+        "id": "a4_api_spam",
+        "label": "Open 5 throwaway accounts right now (Shortcut: -12 Stability)",
+        "tag": "SHORTCUT",
+        "costNote": "Rotated flaky throwaway keys without caching.",
+        "effects": {
+          "stabilityDelta": -12,
+          "addShortcut": "Created throwaway free-tier API keys instead of caching",
+          "setFlags": { "crisis_api_limit": true }
+        }
+      }
+    ]
+  },
+  "act4_crisis_tired": {
+    "id": "act4_crisis_tired",
+    "speaker": "Squad Health",
+    "role": "03:05 AM · Burnout Warning",
+    "lines": [
+      "Dei... one teammate just typed `zzzzzz;` into `index.ts` and rested their forehead on Spacebar!"
+    ],
+    "choices": [
+      {
+        "id": "a4_tired_rotate",
+        "label": "Give a 15-min power nap + chai rotation (+22 Energy, +10 Morale, -4m)",
+        "tag": "CLEAN",
+        "effects": {
+          "timeDelta": -4,
+          "energyDelta": 22,
+          "moraleDelta": 10,
+          "setFlags": { "crisis_tired": true }
+        }
+      },
+      {
+        "id": "a4_tired_reserve",
+        "label": "Call in our Reserve Member to take the keyboard! (+25 Energy, +14 Morale, +8 Stability)",
+        "tag": "CLEAN",
+        "effects": {
+          "callReserve": true,
+          "energyDelta": 25,
+          "moraleDelta": 14,
+          "stabilityDelta": 8,
+          "setFlags": { "crisis_tired": true, "reserve_called": true }
+        }
+      },
+      {
+        "id": "a4_tired_push",
+        "label": "\"No sleep da, triple energy drink!\" (Shortcut: -12 Morale, -8 Stability, +10 Energy)",
+        "tag": "SHORTCUT",
+        "costNote": "Forced exhausted coding — bugs crept into core build.",
+        "effects": {
+          "energyDelta": 10,
+          "moraleDelta": -12,
+          "stabilityDelta": -8,
+          "addShortcut": "Forced exhausted squad to code without breaks",
+          "setFlags": { "crisis_tired": true }
+        }
+      }
+    ]
+  },
+  "act4_call_reserve": {
+    "id": "act4_call_reserve",
+    "speaker": "Reserve Teammate",
+    "role": "Fresh Backup Arrived!",
+    "lines": [
+      "Machan, I brought fresh filter coffee, an extra hotspot, and slept 5 hours! Hand me the repo—let's close out these bugs cleanly!"
+    ],
+    "choices": [
+      {
+        "id": "a4_reserve_welcome",
+        "label": "Tag in Reserve (+20 Energy, +12 Morale, +8 Stability)",
+        "tag": "CLEAN",
+        "effects": {
+          "callReserve": true,
+          "energyDelta": 20,
+          "moraleDelta": 12,
+          "stabilityDelta": 8,
+          "setFlags": { "reserve_called": true }
+        }
+      }
+    ]
+  },
+  "act4_portal_ready": {
+    "id": "act4_portal_ready",
+    "speaker": "SYSTEM",
+    "role": "BUILD GREEN · EXIT TO AUDITORIUM",
+    "lines": [
+      "All core sprint crises handled! The golden Compile Portal is online. Step through to take the Awards Stage!"
+    ],
+    "choices": [
+      {
+        "id": "a4_to_stage",
+        "label": "Head to Main Auditorium (Act V)",
+        "tag": "CLEAN",
+        "effects": { "setFlags": { "act4_complete": true } }
+      }
+    ]
+  },
+  "act5_intro": {
+    "id": "act5_intro",
+    "speaker": "Judge Verma",
+    "role": "Main Auditorium · 10:00 AM (Day 2)",
+    "lines": [
+      "Good morning, team. Three judges are scoring you today: Dr. Ramanathan (Technical), Ms. Shreya Menon (Business), and myself (Strict Engineering).",
+      "Skip the fluff. Step up to the podium and show us your live build!"
+    ],
+    "choices": [
+      {
+        "id": "a5_take_podium",
+        "label": "Take the podium & start the live demo!",
+        "tag": "CLEAN",
+        "effects": { "setFlags": { "act5_started": true } }
+      }
+    ]
+  },
+  "act5_opening_choice": {
+    "id": "act5_opening_choice",
+    "speaker": "Arjun",
+    "role": "Stage Podium · Opening Move",
+    "lines": [
+      "Spotlights hot, projector on HDMI-1, whole auditorium watching. How do we open our 3-minute slot?"
+    ],
+    "choices": [
+      {
+        "id": "a5_open_live",
+        "label": "Launch straight into the live running app (+10 Presentation, +6 Innovation)",
+        "tag": "CLEAN",
+        "effects": {
+          "presentationDelta": 10,
+          "innovationDelta": 6,
+          "moraleDelta": 4,
+          "setFlags": { "opening_move": "live" }
+        }
+      },
+      {
+        "id": "a5_open_video",
+        "label": "Play backup screen-recording first (Safe: -4 Presentation, +4 Stability)",
+        "tag": "RISKY",
+        "costNote": "Judges noticed you hesitated to open the live build.",
+        "effects": {
+          "presentationDelta": -4,
+          "stabilityDelta": 4,
+          "setFlags": { "opening_move": "video" }
+        }
+      },
+      {
+        "id": "a5_open_slides",
+        "label": "Stall with 12 text-heavy slides (Shortcut: -10 Presentation)",
+        "tag": "SHORTCUT",
+        "costNote": "Slides burned demo time before judges saw working code.",
+        "effects": {
+          "presentationDelta": -10,
+          "innovationDelta": -4,
+          "addShortcut": "Stalled judges with too many slides before demo",
+          "setFlags": { "opening_move": "slides" }
+        }
+      }
+    ]
+  },
+  "act5_judge_tech": {
+    "id": "act5_judge_tech",
+    "speaker": "Dr. Ramanathan",
+    "role": "Technical Judge · Systems Professor",
+    "lines": [
+      "Clean interface. Walk me through how you handle network failure and state consistency when 500 students hit this simultaneously."
+    ],
+    "choices": [
+      {
+        "id": "a5_tech_honest",
+        "label": "Explain timeout + cached fallback & pinned DB schema honestly (+10 Presentation, +8 Stability)",
+        "tag": "CLEAN",
+        "effects": { "presentationDelta": 10, "stabilityDelta": 8, "setFlags": { "tech_qa_done": true } }
+      },
+      {
+        "id": "a5_tech_buzzword",
+        "label": "\"Sir we used microservices and AI auto-scaling!\" (-10 Presentation, -8 Stability)",
+        "tag": "SHORTCUT",
+        "costNote": "Technical Judge caught unsupported buzzword claim.",
+        "effects": {
+          "presentationDelta": -10,
+          "stabilityDelta": -8,
+          "addShortcut": "Bluffed Technical Judge with buzzwords",
+          "setFlags": { "tech_qa_done": true }
+        }
+      }
+    ]
+  },
+  "act5_judge_business": {
+    "id": "act5_judge_business",
+    "speaker": "Ms. Shreya Menon",
+    "role": "Business Judge · Product Lead",
+    "lines": [
+      "Students love free apps—why would a Chennai college actually adopt and pay to sustain this next semester?"
+    ],
+    "choices": [
+      {
+        "id": "a5_biz_clear",
+        "label": "Pitch clear pilot metrics, zero-infra MVP cost & campus value (+10 Presentation, +8 Innovation)",
+        "tag": "CLEAN",
+        "effects": { "presentationDelta": 10, "innovationDelta": 8, "setFlags": { "biz_qa_done": true } }
+      },
+      {
+        "id": "a5_biz_vague",
+        "label": "\"Once we go viral we'll put ads everywhere!\" (-8 Presentation, -4 Innovation)",
+        "tag": "RISKY",
+        "costNote": "Weak sustainability story in Business Q&A.",
+        "effects": { "presentationDelta": -8, "innovationDelta": -4, "setFlags": { "biz_qa_done": true } }
+      }
+    ]
+  },
+  "act5_judge_strict": {
+    "id": "act5_judge_strict",
+    "speaker": "Mr. Verma",
+    "role": "Strict Judge · Principal Engineer",
+    "lines": [
+      "Last question. Open DevTools Console right now. Did you ship any hidden hacks or silent failures today?"
+    ],
+    "choices": [
+      {
+        "id": "a5_strict_open",
+        "label": "Open DevTools boldly & own any remaining TODOs transparently (+10 Presentation, +6 Morale)",
+        "tag": "CLEAN",
+        "effects": { "presentationDelta": 10, "moraleDelta": 6, "setFlags": { "strict_qa_done": true } }
+      },
+      {
+        "id": "a5_strict_excuse",
+        "label": "\"Sir, honest... it worked on my machine five minutes ago!\" (-14 Presentation, -10 Morale)",
+        "tag": "SHORTCUT",
+        "costNote": "Used the infamous excuse under DevTools inspection.",
+        "effects": {
+          "presentationDelta": -14,
+          "moraleDelta": -10,
+          "addShortcut": "Said 'It worked on my machine' to Strict Judge",
+          "setFlags": { "strict_qa_done": true }
+        }
+      }
+    ]
+  }
+}
